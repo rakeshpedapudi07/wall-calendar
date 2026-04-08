@@ -36,7 +36,6 @@ export const DayCell = memo(function DayCell({
 }: DayCellProps) {
   const { date, calDate, isCurrentMonth, isToday } = day
 
-  // Build preview range when in "selecting" state
   const displayRange =
     isSelecting && hoveredDate
       ? getPreviewRange(dateRange, hoveredDate)
@@ -52,99 +51,81 @@ export const DayCell = memo(function DayCell({
     displayRange.end &&
     isSameCalendarDate(displayRange.start, displayRange.end)
 
-  // Determine visual state
   const isHighlighted = isEdge || isInRange
   const isPreview = isSelecting && isInRange && !isEdge
 
   const handleClick = () => {
-    if (isCurrentMonth || true) onSelect(calDate) // Allow out-of-month selection
+    onSelect(calDate)
   }
 
   return (
     <div
       role="gridcell"
-      aria-label={`${date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}${holiday ? `, ${holiday.name}` : ''}${isStart ? ', range start' : ''}${isEnd ? ', range end' : ''}${isInRange ? ', within selected range' : ''}`}
+      aria-label={`${date.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      })}${holiday ? `, ${holiday.name}` : ''}`}
       aria-selected={isEdge || isInRange}
       className={cn(
-        'relative group flex items-center justify-center',
-        // Range background extends across the full cell width
-        'h-9 cursor-pointer select-none',
-        // Range stripe background (full width)
-        isInRange && !isEdge && 'before:absolute before:inset-y-1 before:left-0 before:right-0 before:rounded-none',
-        isStart && !isSingleDay && 'before:absolute before:inset-y-1 before:left-1/2 before:right-0',
-        isEnd && !isSingleDay && 'before:absolute before:inset-y-1 before:left-0 before:right-1/2',
+        'relative group flex items-center justify-center h-9 cursor-pointer select-none',
       )}
-      style={{
-        ['--before-bg' as string]: isHighlighted
-          ? `${accentColor}22`
-          : 'transparent',
-      }}
       onClick={handleClick}
       onMouseEnter={() => onHover(calDate)}
       onMouseLeave={() => onHover(null)}
       tabIndex={isCurrentMonth ? 0 : -1}
       onKeyDown={(e) => e.key === 'Enter' && handleClick()}
     >
-      {/* Range fill behind the number */}
+      {/* Range background */}
       {isInRange && !isEdge && (
         <div
-          className="absolute inset-y-1 left-0 right-0 pointer-events-none"
-          style={{ background: `${accentColor}1a` }}
-        />
-      )}
-      {isStart && !isSingleDay && (
-        <div
-          className="absolute inset-y-1 left-1/2 right-0 pointer-events-none"
-          style={{ background: `${accentColor}1a` }}
-        />
-      )}
-      {isEnd && !isSingleDay && (
-        <div
-          className="absolute inset-y-1 left-0 right-1/2 pointer-events-none"
+          className="absolute inset-y-1 left-0 right-0"
           style={{ background: `${accentColor}1a` }}
         />
       )}
 
-      {/* Day number circle */}
+      {isStart && !isSingleDay && (
+        <div
+          className="absolute inset-y-1 left-1/2 right-0"
+          style={{ background: `${accentColor}1a` }}
+        />
+      )}
+
+      {isEnd && !isSingleDay && (
+        <div
+          className="absolute inset-y-1 left-0 right-1/2"
+          style={{ background: `${accentColor}1a` }}
+        />
+      )}
+
+      {/* Day circle */}
       <motion.div
         className={cn(
           'relative z-10 w-8 h-8 flex items-center justify-center rounded-full',
-          'text-sm font-body transition-all duration-150',
-          // Base state
+          'text-sm transition-all duration-150',
+
           !isCurrentMonth && 'text-ink-900/20',
-          isCurrentMonth && !isHighlighted && 'text-ink-800 hover:bg-ink-900/8',
-          // Today ring
-          isToday && !isEdge && [
-            'font-semibold ring-2 ring-offset-0',
-          ],
-          // Edge (start/end) state
-          isEdge && 'text-white font-semibold shadow-day-selected',
-          // Preview in-range
-          isPreview && 'text-ink-800',
-          // Range between states
-          isInRange && !isEdge && 'text-ink-800/90',
+          isCurrentMonth && !isHighlighted && 'text-ink-800 hover:bg-ink-900/10',
+
+          isEdge && 'text-white font-semibold',
+          isInRange && !isEdge && 'text-ink-800',
+
+          isToday && !isEdge && 'font-bold'
         )}
         style={{
           background: isEdge ? accentColor : undefined,
-          ringColor: isToday && !isEdge ? accentColor : undefined,
+          boxShadow:
+            isToday && !isEdge
+              ? `0 0 0 2px ${accentColor}`
+              : undefined,
         }}
-        whileTap={{ scale: 0.88 }}
-        transition={{ duration: 0.1 }}
+        whileTap={{ scale: 0.9 }}
       >
-        {/* Today ring */}
-        {isToday && !isEdge && (
-          <span
-            className="absolute inset-0 rounded-full ring-2"
-            style={{ ringColor: accentColor, borderColor: accentColor, border: `2px solid ${accentColor}` }}
-          />
-        )}
-
+        {/* Day number */}
         <span
-          className={cn(
-            'relative z-10 leading-none',
-            isToday && !isEdge && 'font-bold',
-          )}
-          style={{ color: isToday && !isEdge ? accentColor : undefined }}
+          style={{
+            color: isToday && !isEdge ? accentColor : undefined,
+          }}
         >
           {calDate.day}
         </span>
@@ -153,17 +134,18 @@ export const DayCell = memo(function DayCell({
       {/* Holiday dot */}
       {holiday && isCurrentMonth && (
         <div
-          className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
-          style={{ background: isEdge ? 'rgba(255,255,255,0.8)' : accentColor }}
+          className="absolute bottom-1 w-1 h-1 rounded-full"
+          style={{
+            background: isEdge ? 'white' : accentColor,
+          }}
           title={holiday.name}
         />
       )}
 
-      {/* Hover tooltip for holiday */}
-      {holiday && isCurrentMonth && isHovered && (
-        <div className="absolute -top-8 left-1/2 -translate-x-1/2 z-50 px-2 py-1 rounded text-xs bg-ink-900 text-white whitespace-nowrap pointer-events-none shadow-lg">
+      {/* Tooltip */}
+      {holiday && isHovered && (
+        <div className="absolute -top-8 px-2 py-1 text-xs bg-black text-white rounded">
           {holiday.name}
-          <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-ink-900" />
         </div>
       )}
     </div>
