@@ -1,164 +1,231 @@
-# 📅 Wall Calendar — Interactive Date Range Component
+# Wall Calendar — Interactive Date Range System
 
-A premium, production-grade wall calendar built with **Next.js 14**, **TypeScript**, **Tailwind CSS**, **Zustand**, and **Framer Motion**. Designed to feel like a real physical wall calendar while delivering full interactive functionality.
+A premium, production-grade interactive calendar built with **Next.js 14**, **TypeScript**, and modern UI architecture.
 
----
-
-## ✨ Features
-
-### Core
-- **Wall Calendar Aesthetic** — Spiral binding, hero photography, paper texture, typographic hierarchy
-- **Date Range Selection** — Click a start date, click an end date; visual states for start, end, and in-between days; single-day selection supported
-- **Month Navigation** — Animated slide transitions between months (prev/next)
-- **Notes System** — Attach notes per month or per selected range; persisted to `localStorage` via Zustand
-- **Fully Responsive** — Side-by-side hero+calendar on desktop; stacked on mobile
-
-### Advanced
-- **Dynamic Month Themes** — Each month has a unique hero image (Unsplash), accent color, and season tag that updates the entire UI color palette
-- **Holiday Markers** — US holidays shown with dot indicators; tooltip on hover
-- **Today Highlight** — Current date is always visually distinct with an accent ring
-- **Keyboard Navigation** — `Arrow keys` to navigate dates, `Enter` to select, `Escape` to clear, `PageUp/PageDown` to change month
-- **Animated Transitions** — Framer Motion powers all page transitions, selection animations, and panel reveals
-- **Accessibility** — `role="grid"`, `role="gridcell"`, `aria-selected`, `aria-label` on all interactive elements
+Designed to replicate the feel of a **physical wall calendar** while delivering a highly interactive, accessible, and animated user experience.
 
 ---
 
-## 🛠 Tech Stack
+## Overview
 
-| Layer | Choice | Reason |
-|---|---|---|
-| Framework | Next.js 14 (App Router) | SSR-ready, file-based routing, image optimization |
-| Language | TypeScript (strict) | Type safety, better DX, self-documenting |
-| Styling | Tailwind CSS | Utility-first, no CSS drift, dark mode ready |
-| State | Zustand + `persist` | Minimal boilerplate, localStorage sync built-in |
-| Animation | Framer Motion | Spring physics, `AnimatePresence`, layout animations |
-| Date Utils | `date-fns` | Tree-shakeable, immutable, comprehensive |
-| Merging | `clsx` + `tailwind-merge` | Safe class composition without conflicts |
+This project is not just a UI component — it is a **state-driven interactive system** that combines:
+
+- Calendar logic  
+- Dynamic theming  
+- Persistent state  
+- Animation-driven UX  
+
+The goal is to deliver a **real-world, production-ready calendar experience** with smooth interactions and clean architecture.
 
 ---
 
-## 📁 Folder Structure
+## Key Features
 
-```
-src/
-├── app/
-│   ├── globals.css          # Tailwind base + custom fonts + animations
-│   ├── layout.tsx           # Root layout with metadata
-│   └── page.tsx             # Home page — renders CalendarContainer
-│
-├── components/
-│   ├── Calendar/
-│   │   ├── CalendarContainer.tsx  # Orchestrates layout (hero + grid + notes)
-│   │   ├── CalendarGrid.tsx       # Animated week grid with AnimatePresence
-│   │   ├── CalendarHeader.tsx     # Month/year label + prev/next/today nav
-│   │   ├── DayCell.tsx            # Single day cell — all selection visual states
-│   │   └── RangeInfo.tsx          # Animated bar showing selected range summary
-│   ├── Hero/
-│   │   └── ImageHero.tsx          # Full-bleed photo with animated transitions
-│   ├── Notes/
-│   │   └── NotesPanel.tsx         # Month/range note editor with tabs
-│   └── UI/
-│       └── SpiralBinding.tsx      # Decorative spiral binding SVG
-│
-├── hooks/
-│   └── useKeyboardNavigation.ts   # Arrow key + Enter + Escape + PageUp/Down
-│
-├── lib/
-│   ├── calendarData.ts    # Month themes, holiday data, lookup helpers
-│   ├── cn.ts              # clsx + tailwind-merge utility
-│   └── dateUtils.ts       # Grid generation, range helpers, formatters
-│
-├── store/
-│   └── calendarStore.ts   # Zustand store (navigation, selection, notes, persistence)
-│
-└── types/
-    └── index.ts           # Shared TypeScript interfaces and types
+### Core Functionality
+
+- Date range selection (start → end → preview)
+- Single-day selection support  
+- Month navigation with animations  
+- Notes system with persistence  
+- Fully responsive layout  
+
+### Advanced Capabilities
+
+- Dynamic monthly themes (image + color system)
+- Holiday indicators with tooltips  
+- Keyboard navigation support  
+- Today highlighting  
+- Accessibility-compliant grid system  
+- Smooth animations using Framer Motion  
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User Interaction] --> B[React Components]
+    B --> C[Zustand Store]
+
+    C --> D[Calendar Logic]
+    D --> E[Date Utilities]
+    D --> F[Theme System]
+
+    C --> G[LocalStorage Persistence]
+
+    B --> H[Framer Motion Animations]
+    B --> I[UI Rendering]
 ```
 
 ---
 
-## 🚀 Getting Started
+## Interaction Flow
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn or pnpm
+```mermaid
+flowchart TD
+    A[User Click] --> B[Select Start Date]
+    B --> C[Hover Preview]
+    C --> D[Select End Date]
+    D --> E[Update Range State]
+    E --> F[Render UI + Animations]
+```
+
+---
+
+## State Management Flow
+
+```mermaid
+sequenceDiagram
+    participant UI
+    participant Store
+    participant Storage
+
+    UI->>Store: Update selection
+    Store->>Store: Compute range
+    Store->>Storage: Persist data
+    Store-->>UI: Updated state
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|------|-----------|
+| Framework | Next.js 14 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS |
+| State | Zustand |
+| Animation | Framer Motion |
+| Date Utils | date-fns |
+
+---
+
+## Project Structure (Visual)
+
+```mermaid
+graph TD
+    A[wall-calendar]
+
+    subgraph App
+        B[app]
+        C[page.tsx]
+    end
+
+    subgraph Components
+        D[Calendar]
+        E[Hero]
+        F[Notes]
+        G[UI]
+    end
+
+    subgraph Logic
+        H[hooks]
+        I[lib]
+        J[store]
+    end
+
+    subgraph Types
+        K[types]
+    end
+
+    A --> B
+    A --> D
+    A --> E
+    A --> F
+    A --> G
+    A --> H
+    A --> I
+    A --> J
+    A --> K
+```
+
+---
+
+## Getting Started
 
 ### Installation
 
 ```bash
-# Clone
 git clone https://github.com/your-username/wall-calendar.git
 cd wall-calendar
-
-# Install
 npm install
-
-# Run dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open:
+http://localhost:3000
 
-### Other scripts
+---
+
+## Build & Run
 
 ```bash
-npm run build       # Production build
-npm run start       # Start production server
-npm run type-check  # TypeScript check (no emit)
-npm run lint        # ESLint
+npm run build
+npm run start
 ```
 
 ---
 
-## 🌐 Deployment on Vercel
+## Deployment
 
-1. Push the repo to GitHub
-2. Go to [vercel.com](https://vercel.com) → **New Project** → Import your repo
-3. Vercel auto-detects Next.js — no configuration needed
-4. Click **Deploy**
+Deploy easily on Vercel:
 
-Done. Your calendar is live.
-
-> **Note:** The hero images are loaded from Unsplash CDN. Add `images.unsplash.com` to `next.config.js` `remotePatterns` (already done).
+1. Push to GitHub  
+2. Import into Vercel  
+3. Deploy  
 
 ---
 
-## 🎨 Design Decisions
+## Key Highlights
 
-### Why Playfair Display + DM Sans?
-Playfair is editorial, warm, and premium — it anchors the month name with the gravitas of a real wall calendar. DM Sans is clean, geometric, and neutral — it keeps the UI readable without competing with the display font.
-
-### Why Zustand over `useReducer`?
-For a component of this scope, Zustand provides `persist` middleware out of the box (no wiring needed), selector-based subscriptions (no unnecessary re-renders), and a flat API that's faster to read and extend. A full Redux setup would be overengineered here.
-
-### Why `date-fns` over native Date?
-Immutability guarantees, tree-shaking (only import what you use), and battle-tested edge-case handling (DST, leap years, week boundaries).
-
-### Why CSS variables for accent color instead of Tailwind JIT?
-The accent color changes per month at runtime. CSS variables allow dynamic theming without generating thousands of utility classes or using `style` props everywhere.
-
-### Range selection UX
-Preview mode (`selectionState === 'selecting'`) shows a live preview of the range as the user hovers — matching the UX of professional date pickers (Airbnb's `react-dates`, etc.). This makes the interaction feel **direct and responsive** rather than two-step.
+- Production-ready UI architecture  
+- Clean state management (no prop drilling)  
+- Accessible and keyboard-friendly design  
+- Animation-driven UX  
+- Modular and scalable structure  
 
 ---
 
-## ⚖️ Trade-offs
+## Design Philosophy
+
+> Build systems, not components.
+
+This project focuses on:
+- Clear separation of concerns  
+- State-driven UI  
+- Minimal re-renders  
+- Extensible architecture  
+
+---
+
+## Trade-offs
 
 | Decision | Trade-off |
-|---|---|
-| Unsplash CDN for images | Requires internet; swap to `/public` assets for fully offline use |
-| `localStorage` persistence | Notes survive refresh but not cross-device; use a backend for sync |
-| No virtualization on grid | Calendar grids are small (max 42 cells), so windowing would add complexity with zero perf gain |
-| Framer Motion (35kb gzip) | Heavy for a calendar; justified by the animation quality requirement of this assessment |
-| Sunday-first week | US convention; easily changed by setting `weekStartsOn: 1` in `dateUtils.ts` |
+|--------|----------|
+| Framer Motion | Slight bundle size increase |
+| localStorage | No cross-device sync |
+| Unsplash images | Requires internet |
 
 ---
 
-## 🏆 What makes this "top 1%" quality
+## Future Improvements
 
-1. **Conceptual clarity** — Every design decision is intentional and traceable to a user need
-2. **Zero prop drilling** — Zustand eliminates component coupling; components are independently testable
-3. **Genuine accessibility** — ARIA grid pattern, keyboard navigation, focus management — not just `aria-label` slapped on a `div`
-4. **Animation with purpose** — Every animation communicates state (page slide = temporal navigation, scale = selection confirmation)
-5. **Extensibility** — Adding a new month theme = one entry in `calendarData.ts`. Adding recurring events = add to the holidays array with a `recurrence` field
-6. **Production details** — Paper texture, spiral binding, `drop-shadow` on month name, gradient overlays on hero, thin accent bar — the difference between "it works" and "it ships"
+- Backend sync for notes  
+- Multi-user support  
+- Event scheduling system  
+- Calendar sharing  
+- Dark/light theme toggle  
+
+---
+
+## Author
+
+**Rakesh Pedapudi**  
+Frontend Engineering · UI Systems · Product Development  
+
+---
+
+## License
+
+MIT License
